@@ -15,15 +15,15 @@ class PizzafoodCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
 
                           children: [
-                          Text('pasta and spicy paneh',style: TextStyle(fontWeight: FontWeight.w400,fontSize: 15),),
+                          Text('pasta and spicy paneh',style: TextStyle(fontWeight: FontWeight.w700,fontSize: 15),),
                           Container(
                             width: 200,
                             child: Text('It is a long-established fact that the readable content of a page will distract the reader from focusing on the page layout or the way the paragraphs are arranged.'
-                            ,style: TextStyle(fontWeight: FontWeight.w400,fontSize: 8),
+                            ,style: TextStyle(fontWeight: FontWeight.w500,fontSize: 9),
                             softWrap: true,
                             maxLines: 4,)),
                             
-                            Text('2.20 K.D.',style: TextStyle(fontWeight: FontWeight.w400,fontSize: 11),)
+                            Text('2.20 K.D.',style: TextStyle(fontWeight: FontWeight.w500,fontSize: 11),)
                         ],),
                         
                       ],),

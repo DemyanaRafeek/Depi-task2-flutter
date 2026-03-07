@@ -4,6 +4,7 @@ import 'package:app2_talabat/tracking_order_page.dart';
 import 'package:app2_talabat/chicken_details.dart';
 import 'package:app2_talabat/home_screen.dart';
 import 'package:app2_talabat/root_screen.dart';
+import 'package:app2_talabat/cart_page.dart';
 import 'package:app2_talabat/profile_page.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +20,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       
-      home: const ChickenDetails(),
+      home: const CartPage(),
     );
   }
 }

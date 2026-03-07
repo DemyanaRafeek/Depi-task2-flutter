@@ -7,17 +7,38 @@ class ChickenDetails extends StatefulWidget {
    State<ChickenDetails> createState() => _ChickenDetailsState();
 }
 class _ChickenDetailsState extends State<ChickenDetails>
-{
+{     int selectedSize=0;
+     int selectedExtra=0;
+    int counter =1;
+    double price=2.20;
+    
+     int salad = 5, spicy = 10, original = 0, singles = 10, doubles = 20;
+      
+  double get totalPrice {
+    int sizePrice = selectedSize == 0 ? singles : doubles;
+    int extraPrice;
+
+    if (selectedExtra == 0) {
+      extraPrice = salad;
+    } else if (selectedExtra == 1) {
+      extraPrice = spicy;
+    } else {
+      extraPrice = original;
+    }
+
+    return (price + sizePrice + extraPrice) * counter;
+  }
+
   @override
   Widget build(BuildContext context)
    {
-     int selectedSize=0;
-     int selectedExtra=0;
-    return  MaterialApp(
+     
+    
+     return  MaterialApp(
       
       home: Scaffold(
         backgroundColor: Colors.white,
-      body: SingleChildScrollView(
+        body: SingleChildScrollView(
         
         child: Column(
           
@@ -57,11 +78,7 @@ class _ChickenDetailsState extends State<ChickenDetails>
             ),
 
 
-            StatefulBuilder(
-              builder: (context,setState) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 5.0,horizontal: 3),
-                  child: Column(
+             Column(
                     
                     children: [
                       Padding(
@@ -96,10 +113,18 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                     ]
                                   ),
                                   child: Row(children: [
-                                    IconButton(onPressed: (){},
+                                    IconButton(onPressed: (){
+                                      setState(() {
+                                        counter++;
+                                      },);
+                                    },
                                      icon: Icon(Icons.add),color: Color(0xffF55540),),
-                                     Text("1"),
-                                     IconButton(onPressed: (){},
+                                     Text("$counter"),
+                                     IconButton(onPressed: (){
+                                      setState(() {
+                                        counter--;
+                                      },);
+                                     },
                                      icon: Icon(Icons.remove),color: Color(0xffF55540),),
                                   ],),
                                                 
@@ -138,6 +163,7 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                             IconButton(onPressed: (){
                                               setState(() {
                                                 selectedSize=0;
+                                                
                                             
                                               });
                                               
@@ -148,7 +174,7 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                         
                                         
                                             Expanded(child: Text("single",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),)),
-                                            Text("0.5 K.D.",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),),
+                                            Text("$singles K.D.",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),),
                                           ],
                                         
                                           
@@ -158,6 +184,7 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                             IconButton(onPressed: (){
                                               setState(() {
                                                 selectedSize=1;
+                                                
                                             
                                               });
                                               
@@ -167,7 +194,7 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                                               : Icons.radio_button_unchecked,color: Color(0xffD9D9D9),)),
                                         
                                             Expanded(child: Text("double",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),)),
-                                            Text("0.5 K.D.",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),),
+                                            Text("$doubles K.D.",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),),
                                           ],
                                         
                                           
@@ -206,34 +233,39 @@ class _ChickenDetailsState extends State<ChickenDetails>
                                   IconButton(onPressed: (){
                                     setState((){
                                       selectedExtra =0;
+                                      
+
 
                                     });
                                   }, icon: Icon(selectedExtra==0?Icons.radio_button_checked:Icons.radio_button_unchecked),color: Color(0xffD9D9D9),),
                                   Expanded(child: Text("salad",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),)),
-                                   Text("00.00",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),
+                                   Text("$salad KD",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),
                                   
                                 ],),
                                 Row(children: [
                                   IconButton(onPressed: (){
                                     setState((){
                                       selectedExtra =1;
+                                     
 
                                     });
                                   }, icon: Icon(selectedExtra==1?Icons.radio_button_checked:Icons.radio_button_unchecked),color: Color(0xffD9D9D9),),
                                   Expanded(child: Text("spicy",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),)),
                                   
-                                  Text("00.00",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),
+                                  Text("$spicy KD",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),
                                   ]),
 
                                   Row(children: [
                                   IconButton(onPressed: (){
                                     setState((){
                                       selectedExtra =2;
+                                     
 
                                     });
                                   }, icon: Icon(selectedExtra==2?Icons.radio_button_checked:Icons.radio_button_unchecked),color: Color(0xffD9D9D9),),
                                   Expanded(child: Text("original",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13),)),
-                                   Text("00.00",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),]),
+                                   Text("$original KD",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 13)),
+                                   ]),
 
                             ],)
                         
@@ -242,9 +274,9 @@ class _ChickenDetailsState extends State<ChickenDetails>
                       )
                     ],
                   ),
-                );
-              }
-            ),
+                
+               
+            
 
             Container(
               padding: EdgeInsets.symmetric(horizontal: 10),
@@ -267,9 +299,9 @@ class _ChickenDetailsState extends State<ChickenDetails>
                       color: Color(0xfff77f6d),
               
                     ),
-                    child: Text("1",style: TextStyle(fontWeight: FontWeight.w700,fontSize: 17,color: Colors.white),textAlign:TextAlign.center,)),
+                    child: Text("$counter",style: TextStyle(fontWeight: FontWeight.w700,fontSize: 17,color: Colors.white),textAlign:TextAlign.center,)),
                     Expanded(child: Text("add to cart",style: TextStyle(fontWeight: FontWeight.w700,fontSize: 16,color: Colors.white),)),
-                    Text("150 KD",style: TextStyle(fontWeight: FontWeight.w700,fontSize: 16,color: Colors.white),),
+                    Text("${totalPrice.toStringAsFixed(2)} KD",style: TextStyle(fontWeight: FontWeight.w700,fontSize: 16,color: Colors.white),),
                 ],
               ),
             )

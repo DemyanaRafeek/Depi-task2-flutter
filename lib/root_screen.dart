@@ -3,6 +3,7 @@ import 'package:app2_talabat/home_screen.dart';
 import 'package:app2_talabat/menu_screen.dart';
 import 'package:app2_talabat/profile_page.dart';
 import 'package:app2_talabat/tracking_order_page.dart';
+import 'package:app2_talabat/cart_page.dart';
 import 'package:flutter/material.dart';
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 
@@ -21,7 +22,7 @@ class _RootScreenState extends State<RootScreen> {
     Icons.favorite,
   ];
 
-  List<Widget> screens =[HomeScreen(),Task3(),ProfilePage(),ChickenDetails()];
+  List<Widget> screens =[HomeScreen(),CartPage(),ProfilePage(),ChickenDetails()];
     int currentIndex=0;
   @override
   Widget build(BuildContext context) {
